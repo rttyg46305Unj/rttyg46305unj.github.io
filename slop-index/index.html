@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nonexistent Number Foundry</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fff;
+      --panel: rgba(12, 12, 20, 0.82);
+      --acid: #baff00;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font: 700 18px/1.2 Arial, sans-serif;
+      background: #ff00aa;
+    }
+
+    body.flash {
+      animation: seizure-but-responsible 280ms steps(2, end) infinite;
+    }
+
+    @keyframes seizure-but-responsible {
+      0% { background: #ff00aa; }
+      25% { background: #00f7ff; }
+      50% { background: #ffe600; }
+      75% { background: #6d00ff; }
+    }
+
+    main {
+      width: min(920px, calc(100% - 28px));
+      margin: 24px auto;
+      border: 6px solid var(--ink);
+      border-radius: 22px;
+      background: var(--panel);
+      box-shadow: 14px 14px 0 var(--acid);
+      backdrop-filter: blur(8px);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      border-bottom: 4px dashed var(--ink);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 7vw, 68px);
+      line-height: 0.86;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 #ff2a2a;
+    }
+
+    button, input {
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 900;
+    }
+
+    button {
+      cursor: pointer;
+      min-height: 48px;
+      padding: 10px 14px;
+      color: #101010;
+      background: var(--acid);
+      box-shadow: 5px 5px 0 #101010;
+    }
+
+    button:active {
+      translate: 5px 5px;
+      box-shadow: none;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    input {
+      min-width: 0;
+      width: 100%;
+      padding: 12px;
+      color: var(--ink);
+      background: #181824;
+    }
+
+    #answer {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      margin: 18px;
+      padding: 24px;
+      border: 3px solid var(--ink);
+      background: #111;
+      text-align: center;
+    }
+
+    #number {
+      display: block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      font-size: clamp(44px, 11vw, 112px);
+      color: var(--acid);
+      text-shadow: 5px 5px 0 #ff00aa;
+    }
+
+    #label {
+      margin-top: 14px;
+      font-family: monospace;
+      color: #00f7ff;
+    }
+
+    .ticker {
+      overflow: hidden;
+      border-top: 4px solid var(--ink);
+      border-bottom: 4px solid var(--ink);
+      background: #fff;
+      color: #111;
+    }
+
+    .ticker div {
+      width: max-content;
+      padding: 8px 0;
+      animation: scroll 8s linear infinite;
+    }
+
+    @keyframes scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 620px) {
+      header { align-items: flex-start; }
+      .controls { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.flash { animation: none; }
+      .ticker div { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Number<br>Foundry</h1>
+      <button id="stop" type="button">STOP LIGHTS</button>
+    </header>
+
+    <div class="ticker" aria-hidden="true">
+      <div>UNVERIFIED ARITHMETIC • PROBABLY VERY REAL • UNVERIFIED ARITHMETIC • PROBABLY VERY REAL • </div>
+    </div>
+
+    <section class="controls" aria-label="Number calculation">
+      <input id="a" type="text" value="23" aria-label="First nonexistent number">
+      <input id="b" type="text" value="7" aria-label="Second nonexistent number">
+      <button id="calculate" type="button">CALCULATE</button>
+    </section>
+
+    <section id="answer" aria-live="polite">
+      <div>
+        <output id="number">404.404i</output>
+        <div id="label">Currently nowhere to be found</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const a = document.querySelector("#a");
+    const b = document.querySelector("#b");
+    const number = document.querySelector("#number");
+    const label = document.querySelector("#label");
+    const calculate = document.querySelector("#calculate");
+    const stop = document.querySelector("#stop");
+
+    const units = ["imagination", "toasters", "Wednesday", "moon debt", "unused pixels", "vibes"];
+
+    function calculateNonsense() {
+      const av = [...a.value].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+      const bv = [...b.value].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+      const seed = av * bv + av - bv;
+      const imaginary = (seed % 9977 + 9977) % 9977;
+      const result = `${imaginary || "nothing"}.${imaginary % 111 || "oops"}i`;
+
+      number.textContent = result;
+      label.textContent = `Measured in ${units[seed % units.length]} ± ${seed % 13} regrets`;
+      document.body.classList.add("flash");
+    }
+
+    calculate.addEventListener("click", calculateNonsense);
+    stop.addEventListener("click", () => document.body.classList.remove("flash"));
+  </script>
+</body>
+</html>
